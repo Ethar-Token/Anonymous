@@ -1954,6 +1954,54 @@ body.dark-theme .instantlaunch-badge .badge-light {
 
 </div>
 
+<!-- Smartlink CTA: paste at the bottom of your opened post -->
+<div class="sl-box">
+  <p class="sl-text">Need a break from the drama?</p>
+  <a class="sl-btn" href="https://asiafilm.org/4/077056bb7ed4605b3bcfcc9ada73f0b9" target="_blank" rel="sponsored noopener noreferrer">
+    Try something fun <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<style>
+.sl-box{
+  position:relative;
+  margin:24px 0;
+  padding:22px 16px 18px;
+  text-align:center;
+  border-radius:16px;
+  border:1px solid rgba(118,85,199,.35);
+  background:rgba(118,85,199,.08);
+}
+.sl-text{
+  margin:0 0 14px;
+  font-size:17px;font-weight:600;
+}
+.sl-btn{
+  display:block;
+  width:100%;
+  max-width:360px;
+  margin:0 auto;
+  padding:14px 20px;
+  box-sizing:border-box;
+  border-radius:999px;
+  background:linear-gradient(135deg,#7655c7,#b04fd8);
+  color:#fff;
+  font-size:17px;font-weight:700;
+  text-decoration:none;
+  box-shadow:0 6px 18px rgba(118,85,199,.45);
+  animation:sl-pulse 2.2s ease-in-out infinite;
+  transition:transform .15s ease;
+}
+.sl-btn:active{transform:scale(.97)}
+@keyframes sl-pulse{
+  0%,100%{transform:scale(1);box-shadow:0 6px 18px rgba(118,85,199,.45)}
+  50%{transform:scale(1.04);box-shadow:0 8px 26px rgba(176,79,216,.65)}
+}
+@media (prefers-reduced-motion:reduce){
+  .sl-btn{animation:none}
+}
+</style>
+
 <style>
 .ad-container {
     width: 728px;
