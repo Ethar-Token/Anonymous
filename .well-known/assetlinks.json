@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.anonymous.twa",
+        "sha256_cert_fingerprints": ["0D:2A:9B:88:A1:ED:67:3B:6E:FC:DA:35:0B:BA:54:3A:3B:CD:4B:72:A5:6D:2E:C6:AF:A7:55:56:3D:67:4E:70"]
+      }
+    }]
