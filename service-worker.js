@@ -1,4 +1,4 @@
-const CACHE_NAME = "anonymous-v2";
+const CACHE_NAME = "anonymous-v1";
 
 const APP_FILES = [
     "/",
