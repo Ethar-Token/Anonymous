@@ -510,6 +510,23 @@ textarea:focus {
     width: 100%;
 }
 
+.post-actions .report-post-btn {
+    border: 0;
+    background: transparent;
+    color: #777181;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 4px 7px;
+    border-radius: 7px;
+    transition: background .15s, color .15s;
+}
+
+.post-actions .report-post-btn:hover {
+    background: var(--purple-light);
+    color: var(--purple-dark);
+}
+
 .post-actions .share-btn {
     margin-left: auto;
     border: none;
@@ -551,21 +568,6 @@ textarea:focus {
     text-decoration: underline;
 }
     
-/* ================= REPORT ================= */
-
-.report {
-    float: right;
-    border: none;
-    background: none;
-    color: #b5afbd;
-    font-family: inherit;
-    font-size: 9px;
-    cursor: pointer;
-}
-
-.report:hover {
-    color: var(--danger);
-}
 
 /* ================= FOOTER ================= */
 
@@ -1765,7 +1767,7 @@ body.dark-theme .instantlaunch-badge .badge-light {
 
 <header>
     <div class="header-inner">
-        <div class="logo" onclick="goHome()" style="cursor:pointer;">Anonymous<span>.</span></div>
+        <div class="logo" onclick="goHome()" style="cursor:pointer;">Anonymous.</div>
 
         <div class="search-wrap" id="searchWrap">
 
@@ -2530,14 +2532,6 @@ function createPostHTML(post) {
             </div>
 
 
-            <button
-                class="report"
-                onclick="reportPost('${post.id}')"
-            >
-                Report
-            </button>
-
-
             <div class="post-text">${escapeHTML(post.message)}</div>
 
 
@@ -2611,6 +2605,10 @@ function createPostHTML(post) {
 
         <button onclick="toggleComments(this, '${post.id}')">
             💬 ${post.comments_count} comments
+        </button>
+
+        <button class="report-post-btn" onclick="reportPost('${post.id}')">
+            Report
         </button>
 
         <button
