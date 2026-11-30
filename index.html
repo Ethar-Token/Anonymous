@@ -2877,6 +2877,13 @@ async function loadComments(postId, postElement, reset = true) {
                     👎 <span>${reactions.dislikes}</span>
                 </button>
 
+                <button
+                    class="report-comment-btn"
+                    onclick="reportComment('${comment.id}')"
+                >
+                    <i class="fa-regular fa-flag"></i> Report
+                </button>
+
             </div>
 
         </div>
@@ -3109,6 +3116,14 @@ async function submitComment(button, postId) {
                 >
                     👎 <span>0</span>
                 </button>
+
+                <button
+                    class="report-comment-btn"
+                    onclick="reportComment('${comment.id}')"
+                >
+                    <i class="fa-regular fa-flag"></i> Report
+                </button>
+                
             </div>
         </div>
     `;
@@ -3380,6 +3395,28 @@ async function reportPost(postId) {
 
     if (data === false) {
         showModal("You've already reported this post. Thank you for helping keep our community safe.");
+        return;
+    }
+
+    showModal("Thank you for helping keep our community safe.");
+}
+
+async function reportComment(commentId) {
+
+    const { data, error } = await client
+        .rpc("report_comment", {
+            p_comment_id: commentId,
+            p_visitor_id: visitorId
+        });
+
+    if (error) {
+        console.error(error);
+        showModal("Unable to submit your report. Please try again.");
+        return;
+    }
+
+    if (data === false) {
+        showModal("You've already reported this comment. Thank you for helping keep our community safe.");
         return;
     }
 
