@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Child Safety Standards | Anonymous</title>
+    <meta name="description" content="Anonymous strictly prohibits child sexual abuse and exploitation. Read our child safety standards, reporting procedures and commitment to protecting minors.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://anonymous.ethartoken.com/child-safety/">
+    <meta name="theme-color" content="#7655c7">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+    (function () {
+        try {
+            const savedTheme = localStorage.getItem("site-theme");
+            const dark = savedTheme === "dark" ||
+                (savedTheme !== "light" &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+            document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {
+            document.documentElement.dataset.theme = "light";
+        }
+    })();
+    </script>
+
+    <style>
+    :root {
+        --purple: #9b7bea;
+        --purple-dark: #7655c7;
+        --purple-light: #f3efff;
+        --background: #faf9fd;
+        --surface: #ffffff;
+        --text: #29243a;
+        --muted: #777184;
+        --border: #ece9f3;
+        --danger: #d94e68;
+        --danger-bg: #fff1f3;
+        --radius: 15px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--background);
+        color: var(--text);
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+        color: var(--purple-dark);
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .site-header {
+        height: 72px;
+        background: rgba(255,255,255,.96);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+        width: 100%;
+        max-width: 1000px;
+        margin: auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .brand {
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--purple-dark);
+        letter-spacing: -.7px;
+    }
+
+    .header-link {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .page-container {
+        max-width: 850px;
+        margin: 45px auto;
+        padding: 0 24px;
+    }
+
+    .hero {
+        background: linear-gradient(135deg,#f0eaff,#faf7ff 65%,#f5efff);
+        border: 1px solid #e9defe;
+        border-radius: 19px;
+        padding: 38px 35px;
+        margin-bottom: 24px;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        background: white;
+        border: 1px solid #e8ddfc;
+        border-radius: 30px;
+        padding: 5px 13px;
+        color: var(--purple-dark);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .7px;
+        text-transform: uppercase;
+        margin-bottom: 17px;
+    }
+
+    .hero h1 {
+        font-size: clamp(27px,4vw,36px);
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -1px;
+        margin-bottom: 13px;
+    }
+
+    .hero p {
+        max-width: 650px;
+        color: #696477;
+        font-size: 13px;
+    }
+
+    .policy-meta {
+        margin-top: 18px;
+        font-size: 11px;
+        color: var(--muted);
+    }
+
+    .content-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 27px;
+        margin-bottom: 19px;
+    }
+
+    .content-card h2 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 13px;
+        line-height: 1.5;
+    }
+
+    .content-card h3 {
+        font-size: 13px;
+        font-weight: 700;
+        margin: 20px 0 8px;
+    }
+
+    .content-card p {
+        font-size: 12.5px;
+        color: #625d70;
+        margin-bottom: 12px;
+    }
+
+    .content-card ul {
+        padding-left: 21px;
+        margin: 12px 0 15px;
+    }
+
+    .content-card li {
+        font-size: 12px;
+        color: #625d70;
+        margin-bottom: 9px;
+        padding-left: 4px;
+    }
+
+    .content-card li::marker {
+        color: var(--purple);
+    }
+
+    .notice {
+        background: var(--danger-bg);
+        border-left: 3px solid var(--danger);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 17px 0;
+        font-size: 12px;
+        color: #85404f;
+        line-height: 1.8;
+    }
+
+    .info-box {
+        background: var(--purple-light);
+        border-left: 3px solid var(--purple);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 17px 0;
+        font-size: 12px;
+        color: #62518d;
+        line-height: 1.8;
+    }
+
+    .contact-card {
+        background: var(--purple-light);
+        border: 1px solid #e8ddfc;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .contact-card p {
+        margin-bottom: 5px;
+    }
+
+    .contact-email {
+        font-size: 15px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .site-footer {
+        border-top: 1px solid var(--border);
+        background: white;
+        padding: 29px 24px;
+        margin-top: 50px;
+    }
+
+    .footer-inner {
+        max-width: 1000px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .footer-brand {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--purple-dark);
+    }
+
+    .footer-copy {
+        font-size: 10px;
+        color: #96909f;
+        margin-top: 4px;
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .footer-links a {
+        font-size: 11px;
+        font-weight: 500;
+        color: #777184;
+    }
+
+    @media(max-width:600px) {
+        .page-container {
+            padding: 0 14px;
+            margin: 23px auto;
+        }
+
+        .hero {
+            padding: 27px 21px;
+        }
+
+        .content-card {
+            padding: 22px 19px;
+        }
+
+        .header-inner {
+            padding: 0 16px;
+        }
+
+        .footer-inner {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    /* Dark theme */
+    html[data-theme="dark"] {
+        color-scheme: dark;
+        --background: #100e17;
+        --surface: #1b1825;
+        --text: #eeeaf6;
+        --muted: #aaa2b8;
+        --border: #393344;
+        --purple-light: #302541;
+        --danger-bg: #38202a;
+    }
+
+    html[data-theme="dark"] body {
+        background: var(--background);
+        color: var(--text);
+    }
+
+    html[data-theme="dark"] .site-header {
+        background: rgba(27,24,37,.96);
+        border-bottom-color: var(--border);
+    }
+
+    html[data-theme="dark"] .brand,
+    html[data-theme="dark"] .footer-brand {
+        color: #b69aff;
+    }
+
+    html[data-theme="dark"] .hero {
+        background: linear-gradient(135deg,#292039,#211b30 65%,#30233e);
+        border-color: #443657;
+    }
+
+    html[data-theme="dark"] .hero p {
+        color: #c1b9cc;
+    }
+
+    html[data-theme="dark"] .eyebrow {
+        background: #302541;
+        border-color: #49395f;
+        color: #c2aaff;
+    }
+
+    html[data-theme="dark"] .content-card {
+        background: var(--surface);
+        border-color: var(--border);
+    }
+
+    html[data-theme="dark"] .content-card p,
+    html[data-theme="dark"] .content-card li {
+        color: #c1b9cc;
+    }
+
+    html[data-theme="dark"] .content-card h2,
+    html[data-theme="dark"] .content-card h3 {
+        color: #eeeaf6;
+    }
+
+    html[data-theme="dark"] .notice {
+        background: #38202a;
+        color: #f0b8c4;
+    }
+
+    html[data-theme="dark"] .info-box,
+    html[data-theme="dark"] .contact-card {
+        background: #302541;
+        border-color: #49395f;
+        color: #d0c0f0;
+    }
+
+    html[data-theme="dark"] .site-footer {
+        background: #17141f;
+        border-top-color: var(--border);
+    }
+
+    html[data-theme="dark"] .footer-copy,
+    html[data-theme="dark"] .footer-links a {
+        color: #aaa2b8;
+    }
+
+    html[data-theme="dark"] a {
+        color: #b69aff;
+    }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="/" class="brand">Anonymous.</a>
+        <a href="/" class="header-link">← Back to community</a>
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="hero">
+        <div class="eyebrow">✦ Safety and protection</div>
+        <h1>Child Safety Standards</h1>
+        <p>
+            Anonymous is committed to protecting children and maintaining
+            a safe online environment. We strictly prohibit child sexual
+            abuse and exploitation in every form.
+        </p>
+        <div class="policy-meta">
+            Last updated: November 30, 2026
+        </div>
+    </section>
+
+    <section class="content-card">
+        <h2>Our Commitment to Child Safety</h2>
+
+        <p>
+            The safety and protection of children is a serious responsibility.
+            Anonymous does not tolerate content or behaviour that sexually
+            exploits, abuses, endangers or targets children.
+        </p>
+
+        <p>
+            These Child Safety Standards apply to everyone who accesses or
+            uses Anonymous, including people who submit posts, comments or
+            other material through the platform.
+        </p>
+
+        <div class="notice">
+            <strong>Zero tolerance:</strong> Child sexual abuse and exploitation
+            material, including child sexual abuse material (CSAM), is strictly
+            prohibited on Anonymous. Such material must never be uploaded,
+            shared, requested, promoted or distributed through our platform.
+        </div>
+    </section>
+
+    <section class="content-card">
+        <h2>1. Prohibited Child Sexual Abuse and Exploitation</h2>
+
+        <p>
+            Anonymous strictly prohibits any content, activity or conduct
+            involving the sexual abuse or exploitation of minors.
+        </p>
+
+        <p>Prohibited material and behaviour include, but are not limited to:</p>
+
+        <ul>
+            <li>Child sexual abuse material (CSAM), including images, videos
+                or other depictions of child sexual abuse.</li>
+            <li>Sexualisation, exploitation or grooming of minors.</li>
+            <li>Requests for, offers of, or attempts to obtain sexual material
+                involving children.</li>
+            <li>Sexual threats, coercion or solicitation directed at minors.</li>
+            <li>Content that encourages, facilitates, promotes or glorifies
+                child sexual abuse or exploitation.</li>
+            <li>Attempts to identify, contact or exploit children for sexual
+                purposes.</li>
+        </ul>
+
+        <p>
+            This prohibition applies regardless of whether content is submitted
+            as a confession, comment, story, link, image or any other format.
+        </p>
+    </section>
+
+    <section class="content-card">
+        <h2>2. Reporting Child Safety Concerns</h2>
+
+        <p>
+            Users are encouraged to report any content or behaviour they
+            believe involves child sexual abuse, exploitation, grooming
+            or endangerment.
+        </p>
+
+        <h3>Report through Anonymous</h3>
+
+        <p>
+            Where an in-app reporting feature is available, use the report
+            button associated with the relevant post or content. Select
+            the appropriate reason and provide any relevant information.
+        </p>
+
+        <h3>Report by email</h3>
+
+        <p>
+            You can also report suspected child sexual abuse or exploitation
+            directly to our safety contact:
+        </p>
+
+        <div class="contact-card">
+            <p><strong>Child Safety Reports</strong></p>
+            <a class="contact-email" href="mailto:support@ethartoken.com?subject=Child%20Safety%20Report">
+                support@ethartoken.com
+            </a>
+            <p style="margin-top:10px;">
+                Please include the relevant post URL or identifying details
+                and a brief explanation of your concern. Do not download,
+                attach or forward suspected CSAM when making a report.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <h2>3. Review and Removal of Reported Content</h2>
+
+        <p>
+            Reports involving suspected child sexual abuse or exploitation
+            are treated as a priority safety matter.
+        </p>
+
+        <p>Our response process includes:</p>
+
+        <ul>
+            <li>Reviewing reports and available information concerning
+                suspected child safety violations.</li>
+            <li>Removing content identified as violating our child safety
+                standards.</li>
+            <li>Restricting or disabling access to content and accounts
+                associated with violations where appropriate.</li>
+            <li>Taking steps to prevent repeated abuse of the platform.</li>
+            <li>Escalating suspected criminal activity to the relevant
+                authorities where required.</li>
+        </ul>
+
+        <p>
+            We may preserve relevant information where legally permitted
+            or required for safety investigations and lawful requests
+            from authorities.
+        </p>
+    </section>
+
+    <section class="content-card">
+        <h2>4. Reporting to Authorities and Law Enforcement</h2>
+
+        <p>
+            Where we identify or become aware of apparent child sexual
+            abuse material or child exploitation activity, we will report
+            it to the appropriate authorities or recognized reporting
+            organizations, as applicable and required by law.
+        </p>
+
+        <p>
+            This may include the National Center for Missing & Exploited
+            Children (NCMEC), relevant national reporting bodies or
+            appropriate local authorities.
+        </p>
+
+        <p>
+            We will cooperate with legitimate law enforcement investigations
+            and lawful requests for information relating to suspected
+            child sexual abuse or exploitation, subject to applicable law.
+        </p>
+
+        <div class="info-box">
+            <strong>External reporting resource:</strong><br>
+            <a href="https://report.cybertip.org/" target="_blank" rel="noopener noreferrer">
+                National Center for Missing & Exploited Children (NCMEC) CyberTipline
+            </a>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <h2>5. Enforcement and Account Restrictions</h2>
+
+        <p>
+            Any user who submits, distributes, requests, promotes or
+            facilitates child sexual abuse or exploitation material
+            violates our standards.
+        </p>
+
+        <p>
+            Depending on the nature and severity of the violation,
+            Anonymous may remove the content, restrict or permanently
+            disable access to the platform, preserve relevant information
+            where appropriate, and report the matter to relevant authorities.
+        </p>
+
+        <p>
+            We may also take action against attempts to evade restrictions
+            or repeat prohibited conduct.
+        </p>
+    </section>
+
+    <section class="content-card">
+        <h2>6. Child Safety Contact</h2>
+
+        <p>
+            For child safety concerns, reports of suspected exploitation
+            or questions about these standards, contact our designated
+            child safety reporting email.
+        </p>
+
+        <div class="contact-card">
+            <p><strong>Child Safety Contact</strong></p>
+            <a class="contact-email" href="mailto:support@ethartoken.com">
+                support@ethartoken.com
+            </a>
+            <p style="margin-top:10px;">
+                Email subject: Child Safety Report
+            </p>
+        </div>
+
+        <p style="margin-top:18px;">
+            These standards may be updated as Anonymous develops its
+            safety practices or as applicable legal and platform
+            requirements change.
+        </p>
+    </section>
+
+    <section class="content-card">
+        <h2>Our Position</h2>
+
+        <p>
+            Children deserve protection from sexual abuse, exploitation
+            and online harm. Anonymous is committed to prohibiting such
+            activity, responding to reports, removing violating content
+            and cooperating with appropriate authorities.
+        </p>
+
+        <p>
+            Protecting children is not optional. It is a fundamental
+            safety standard for our platform.
+        </p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">Anonymous Confessions — Say It Here.</div>
+            <div class="footer-copy">
+                © <span id="current-year">2026</span> Anonymous. All rights reserved.
+            </div>
+        </div>
+
+        <nav class="footer-links">
+            <a href="/">Home</a>
+            <a href="/rules/">Community Rules</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Use</a>
+        </nav>
+    </div>
+</footer>
+
+<script>
+document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
