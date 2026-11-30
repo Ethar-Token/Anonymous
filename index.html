@@ -1130,6 +1130,32 @@ textarea:focus {
     }
 }
 
+.sidebar-install-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s ease;
+}
+
+.sidebar-install-btn:hover {
+    background: #e6dcff;
+}
+
+.sidebar-install-btn i {
+    font-size: 16px;
+}
+
 /* ================= SEARCH ================= */
 
 .search-wrap {
@@ -1822,7 +1848,7 @@ body.dark-theme .instantlaunch-badge .badge-light {
 
         <div class="side-section">
             <a href="/" onclick="event.preventDefault(); goHome(); toggleSideMenu();">
-            <i class="fa-solid fa-house"></i>  Home
+            <i class="fa-solid fa-house"></i> Home
             </a>
         </div>
 
@@ -1836,6 +1862,15 @@ body.dark-theme .instantlaunch-badge .badge-light {
                 <i class="fa-solid fa-circle-half-stroke"></i>
                 <span id="themeToggleLabel">Appearance: System</span>
             </button>
+        </div>
+
+        <div>
+
+        <button class="sidebar-install-btn" id="installAppBtn">
+            <i class="fa-solid fa-download"></i>
+            <span>Download Our App</span>
+        </button>
+            
         </div>
 
         <div class="side-section">
@@ -4450,6 +4485,70 @@ async function sharePost(postCode, button) {
     }
 }
 
+
+let deferredInstallPrompt = null;
+
+const installAppBtn = document.getElementById("installAppBtn");
+
+// Capture the browser's PWA installation prompt
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+});
+
+// Handle installation button click
+installAppBtn?.addEventListener("click", async () => {
+
+    // Check whether the app is already installed
+    const isInstalled =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+    if (isInstalled) {
+        alert("Anonymous is already installed on your device.");
+        return;
+    }
+
+    // Android and supported desktop browsers
+    if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+
+        const result = await deferredInstallPrompt.userChoice;
+
+        if (result.outcome === "accepted") {
+            console.log("Anonymous installation accepted.");
+        }
+
+        deferredInstallPrompt = null;
+        return;
+    }
+
+    // iPhone and iPad instructions
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    if (isIOS) {
+        alert(
+            "To install Anonymous:\n\n" +
+            "1. Open this website in Safari.\n" +
+            "2. Tap the Share button.\n" +
+            "3. Select 'Add to Home Screen'.\n" +
+            "4. Tap 'Add'."
+        );
+        return;
+    }
+
+    // Fallback for browsers without an available install prompt
+    alert(
+        "To install Anonymous, open your browser menu and select " +
+        "'Install app' or 'Add to Home Screen'."
+    );
+});
+
+// Update button after successful installation
+window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installAppBtn?.querySelector("span").textContent = "App Installed";
+});
 
 </script>
 
