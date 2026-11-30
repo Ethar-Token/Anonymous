@@ -853,7 +853,7 @@ textarea:focus {
 
 .side-section {
     margin-bottom: 10px;
-    margin-left: 10px;
+    margin-left: 15px;
 }
 
 .side-title {
@@ -1156,6 +1156,16 @@ textarea:focus {
 
 .sidebar-install-btn i {
     font-size: 16px;
+}
+
+.home-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-sidebar-link i {
+    color: var(--purple-dark);
 }
 
 /* ================= SEARCH ================= */
@@ -1849,7 +1859,7 @@ body.dark-theme .instantlaunch-badge .badge-light {
         <aside class="side-menu" id="sideMenu">
 
         <div class="side-section">
-            <a href="/" onclick="event.preventDefault(); goHome(); toggleSideMenu();">
+            <a href="/" class="home-sidebar-link" onclick="event.preventDefault(); goHome(); toggleSideMenu();">
             <i class="fa-solid fa-house"></i>
                 <span> Home</span>
             </a>
