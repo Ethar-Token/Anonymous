@@ -952,6 +952,27 @@ textarea:focus {
     color: #c5adff;
 }
 
+.read-more-btn {
+    display: inline;
+    border: none;
+    background: transparent;
+    color: var(--purple-dark);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.read-more-btn:hover {
+    text-decoration: underline;
+}
+
+.post-text-more[hidden],
+.post-text-ellipsis[hidden] {
+    display: none;
+}
+
 /* Reactions */
 .reactions {
     gap: 6px;
@@ -1959,14 +1980,14 @@ body.dark-theme .instantlaunch-badge .badge-light {
 
         <textarea
             id="confession"
-            maxlength="1000"
+            maxlength="1500"
             placeholder="Your secret is safe here. Say it..."
             oninput="updateCounter()"
         ></textarea>
 
         <div class="composer-bottom">
             <div class="counter">
-                <span id="charCount">0</span>/1000
+                <span id="charCount">0</span>/1500
             </div>
 
             <button class="post-btn" onclick="submitConfession()">
@@ -2226,7 +2247,7 @@ async function submitConfession() {
         return;
     }
 
-    if (text.length > 1000) {
+    if (text.length > 1500) {
         showModal("Keep your confession short.");
         return;
     }
@@ -2559,6 +2580,54 @@ async function loadPosts(sort = "random", reset = false) {
 
     loadingPosts = false;
 }
+    
+
+function createPostTextHTML(post) {
+
+    const message = String(post.message || "");
+
+    // Always show the full confession on its individual page.
+    if (sharedPostMode || message.length <= 300) {
+        return linkifyURLs(message);
+    }
+
+    // Avoid cutting off in the middle of a word.
+    let cutIndex = message.lastIndexOf(" ", 300);
+
+    if (cutIndex < 240) {
+        cutIndex = 300;
+    }
+
+    const preview = message.slice(0, cutIndex);
+    const remaining = message.slice(cutIndex);
+
+    return `
+        ${linkifyURLs(preview)}
+        <span class="post-text-ellipsis">...</span>
+        <span class="post-text-more" hidden>${linkifyURLs(remaining)}</span>
+        <button
+            class="read-more-btn"
+            onclick="event.stopPropagation(); togglePostText(this)"
+        >Read more</button>
+    `;
+}
+
+function togglePostText(button) {
+
+    const postText = button.closest(".post-text");
+
+    const remaining = postText.querySelector(".post-text-more");
+    const ellipsis = postText.querySelector(".post-text-ellipsis");
+
+    const expanded = button.dataset.expanded === "true";
+
+    remaining.hidden = expanded;
+    ellipsis.hidden = !expanded;
+
+    button.dataset.expanded = expanded ? "false" : "true";
+
+    button.textContent = expanded ? "Read more" : "Read less";
+}
 
 
 // ==========================================
@@ -2593,7 +2662,7 @@ function createPostHTML(post) {
             </div>
 
 
-            <div class="post-text">${linkifyURLs(post.message)}</div>
+            <div class="post-text">${createPostTextHTML(post)}</div>
 
 
             <div class="reactions">
