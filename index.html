@@ -2604,10 +2604,7 @@ function createPostTextHTML(post) {
     return `${linkifyURLs(preview)}
         <span class="post-text-ellipsis">...</span>
         <span class="post-text-more" hidden>${linkifyURLs(remaining)}</span>
-        <button
-            class="read-more-btn"
-            onclick="event.stopPropagation(); togglePostText(this)"
-        >Read more</button>`;
+        <button class="read-more-btn" onclick="event.stopPropagation(); togglePostText(this)">Read more</button>`;
 }
 
 function togglePostText(button) {
