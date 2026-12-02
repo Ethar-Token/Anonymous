@@ -2601,10 +2601,7 @@ function createPostTextHTML(post) {
     const preview = message.slice(0, cutIndex);
     const remaining = message.slice(cutIndex);
 
-    return `${linkifyURLs(preview)}
-        <span class="post-text-ellipsis">...</span>
-        <span class="post-text-more" hidden>${linkifyURLs(remaining)}</span>
-        <button class="read-more-btn" onclick="event.stopPropagation(); togglePostText(this)">Read more</button>`;
+    return `${linkifyURLs(preview)}<span class="post-text-ellipsis">...</span><span class="post-text-more" hidden>${linkifyURLs(remaining)}</span> <button class="read-more-btn" onclick="event.stopPropagation(); togglePostText(this)">Read more</button>`;
 }
 
 function togglePostText(button) {
