@@ -2354,7 +2354,7 @@ async function loadPosts(sort = "random", reset = false) {
     /*
      * FIRST: posts from visitor's country
      */
-    if (!localFinished && visitorCountry) {
+    if (sort !== "new" && !localFinished && visitorCountry) {
 
         let data, error;
 
@@ -2448,7 +2448,7 @@ async function loadPosts(sort = "random", reset = false) {
                 .from("posts")
                 .select("*");
 
-            if (visitorCountry) {
+            if (visitorCountry && sort !== "new") {
                 globalQuery = globalQuery
                     .or(`country.is.null,country.neq.${visitorCountry}`);
             }
